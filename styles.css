@@ -244,6 +244,7 @@ a { color: inherit; text-decoration: none; }
 .people-grid .person-card:nth-child(6n+6) { border-top: 4px solid #18bfc1; background: linear-gradient(180deg, #e8fbfb 0, #ffffff 38%); }
 .person-photo { height: 180px; display: grid; place-items: end center; background: linear-gradient(150deg, #dbe6df, #b8ccc1); }
 .person-photo .initials { width: 92px; height: 92px; display: grid; place-items: center; border-radius: 50% 50% 0 0; background: var(--green-900); color: var(--white); font-family: "Manrope", sans-serif; font-size: 28px; }
+.person-photo img { width: 160px; height: 160px; align-self: center; border: 4px solid var(--white); border-radius: 50%; object-fit: cover; box-shadow: 0 8px 20px rgba(24,59,145,.14); }
 .person-info { padding: 16px; }
 .person-info strong { display: block; font-family: "Manrope", sans-serif; }
 .person-info .role { display: block; margin-top: 4px; color: var(--green-700); font-size: 12px; font-weight: 700; }

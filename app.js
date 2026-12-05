@@ -32,7 +32,7 @@ const departmentContacts = [
 ];
 
 const faculty = [
-  { name: "Dr. Hafiz Gulfam Ahmad Umar", role: "Associate Professor; Chairperson / HOD", bio: "Specialization: Data Security", initials: "HG" },
+  { name: "Dr. Hafiz Gulfam Ahmad Umar", role: "Associate Professor; Chairperson / HOD", bio: "Specialization: Data Security", initials: "HG", photo: "./assets/faculty/hafiz-gulfam-umar.png" },
   { name: "Mr. Mui-zzud-Din", role: "Lecturer", bio: "Specialization: CS & IT", initials: "MD" },
   { name: "Mr. Muhammad Afzal", role: "Lecturer", bio: "Specialization: CS & IT", initials: "MA" },
   { name: "Mr. M. Yasir Bhutta", role: "Lecturer", bio: "Specialization: IT", initials: "MY" },
@@ -215,7 +215,7 @@ function renderResources() {
 
 function peoplePage() {
   function cards(list) {
-    return list.map(p => `<article class="person-card"><div class="person-photo"><div class="initials">${p.initials}</div></div><div class="person-info"><strong>${p.name}</strong><span class="role">${p.role}</span><p>${p.bio}</p></div></article>`).join("");
+    return list.map(p => `<article class="person-card"><div class="person-photo">${p.photo ? `<img src="${p.photo}" alt="${p.name}" />` : `<div class="initials">${p.initials}</div>`}</div><div class="person-info"><strong>${p.name}</strong><span class="role">${p.role}</span><p>${p.bio}</p></div></article>`).join("");
   }
   shell(`<div class="page-head"><div><div class="eyebrow">Directory</div><h1>Faculty & Staff</h1></div><input class="search" id="people-search" placeholder="Search faculty or specialization..." /></div>
     <div class="panel-head"><h3>Faculty & Teachers</h3><span>${faculty.length} members</span></div><div class="people-grid" id="faculty-grid">${cards(faculty)}</div>
