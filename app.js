@@ -28,7 +28,8 @@ const programs = [
 
 const departmentContacts = [
   { name: "Dr. Hafiz Gulfam Ahmad Umar", role: "Chairperson / HOD", phone: "0333-5352392" },
-  { name: "Ms. Sehrish Zafar", role: "Departmental Focal Person", phone: "0314-6369199" }
+  { name: "Ms. Sehrish Zafar", role: "Departmental Focal Person", phone: "0314-6369199" },
+  { name: "Mr. Muhammad Afzal", role: "Lecturer", phone: "+92 307 7790878" }
 ];
 
 const faculty = [
