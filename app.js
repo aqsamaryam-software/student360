@@ -9,7 +9,8 @@ const icons = {
 
 const resources = [
   { type: "Past Paper", title: "Object-Oriented Programming", meta: "Spring 2024 • 42 KB", category: "Past Papers", description: "Previous examination paper for OOP." },
-  { type: "Past Paper", title: "Data Structures & Algorithms", meta: "Fall 2023 • 38 KB", category: "Past Papers", description: "DSA theory and practical examination paper." },
+  { type: "Past Paper", title: "Data Structures & Algorithms", meta: "Mid-Term • 246 KB", category: "Past Papers", description: "Mid-term examination paper for Data Structures.", preview: "./assets/past-papers/dsa-midterm.jpeg", file: "./assets/past-papers/dsa-midterm.jpeg" },
+  { type: "Past Paper", title: "Software Engineering", meta: "Mid-Term • 237 KB", category: "Past Papers", description: "Mid-term examination paper for Software Engineering.", preview: "./assets/past-papers/software-engineering-midterm.jpeg", file: "./assets/past-papers/software-engineering-midterm.jpeg" },
   { type: "Notes", title: "Computer Architecture", meta: "Semester 3 • 1.2 MB", category: "Notes", description: "Processor organization and architecture notes." },
   { type: "Notes", title: "Database Systems", meta: "Semester 4 • 860 KB", category: "Notes", description: "SQL, normalization and transaction notes." },
   { type: "Past Paper", title: "Operating Systems", meta: "Spring 2023 • 56 KB", category: "Past Papers", description: "Processes, memory and file system paper." },
@@ -205,8 +206,9 @@ function renderResources() {
   const filtered = resources.filter(r => (activeFilter === "All" || r.category === activeFilter) && (r.title.toLowerCase().includes(query) || r.description.toLowerCase().includes(query)));
   grid.innerHTML = filtered.length ? filtered.map(r => `<article class="resource-card">
     <div class="resource-card-top"><div class="file-icon">${r.type === "Notes" ? "PDF" : "PPR"}</div><span class="tag">${r.category}</span></div>
+    ${r.preview ? `<img class="resource-preview" src="${r.preview}" alt="${r.title} past paper preview" />` : ""}
     <h3>${r.title}</h3><p>${r.description}</p>
-    <div class="card-actions"><span>${r.meta}</span><button class="download-btn" onclick="alert('Upload the real file and replace this demo action')" aria-label="Download ${r.title}">↓</button></div>
+    <div class="card-actions"><span>${r.meta}</span>${r.file ? `<a class="download-btn" href="${r.file}" download aria-label="Download ${r.title}">↓</a>` : `<button class="download-btn" onclick="alert('Upload the real file and replace this demo action')" aria-label="Download ${r.title}">↓</button>`}</div>
   </article>`).join("") : `<div class="empty-state">No resources match your search.</div>`;
 }
 
