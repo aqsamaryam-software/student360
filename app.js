@@ -34,7 +34,7 @@ const departmentContacts = [
 const faculty = [
   { name: "Dr. Hafiz Gulfam Ahmad Umar", role: "Associate Professor; Chairperson / HOD", bio: "Specialization: Data Security", initials: "HG", photo: "./assets/faculty/hafiz-gulfam-umar.png" },
   { name: "Mr. Mui-zzud-Din", role: "Lecturer", bio: "Specialization: CS & IT", initials: "MD" },
-  { name: "Mr. Muhammad Afzal", role: "Lecturer", bio: "Specialization: CS & IT", initials: "MA" },
+  { name: "Mr. Muhammad Afzal", role: "Lecturer", bio: "Specialization: CS & IT", initials: "MA", photo: "./assets/faculty/muhammad-afzal.jpg" },
   { name: "Mr. M. Yasir Bhutta", role: "Lecturer", bio: "Specialization: IT", initials: "MY" },
   { name: "Ms. Zaib-un-Nisa Khosa", role: "Lecturer", bio: "Specialization: CS & IT", initials: "ZN" },
   { name: "Ms. Sehrish Zafar", role: "Visiting Lecturer; Focal Person", bio: "Specialization: IT", initials: "SZ" }
