@@ -11,6 +11,7 @@ const resources = [
   { type: "Past Paper", title: "Object-Oriented Programming", meta: "Spring 2024 • 42 KB", category: "Past Papers", description: "Previous examination paper for OOP." },
   { type: "Past Paper", title: "Data Structures & Algorithms", meta: "Mid-Term • 246 KB", category: "Past Papers", description: "Mid-term examination paper for Data Structures.", preview: "./assets/past-papers/dsa-midterm.jpeg", file: "./assets/past-papers/dsa-midterm.jpeg", downloadName: "DSA-Mid-Term-Past-Paper.jpeg" },
   { type: "Past Paper", title: "Software Engineering", meta: "Mid-Term • 237 KB", category: "Past Papers", description: "Mid-term examination paper for Software Engineering.", preview: "./assets/past-papers/software-engineering-midterm.jpeg", file: "./assets/past-papers/software-engineering-midterm.jpeg", downloadName: "Software-Engineering-Mid-Term-Past-Paper.jpeg" },
+  { type: "Past Paper", title: "Pakistan Studies", meta: "Fall 2026 • 3rd Semester • 334 KB", category: "Past Papers", subject: "Pakistan Studies", description: "Mid-term paper for Ideology & Constitution in Pakistan.", preview: "./assets/past-papers/pakistan-studies-midterm.jpeg", file: "./assets/past-papers/pakistan-studies-midterm.jpeg", downloadName: "Pakistan-Studies-Mid-Term-Past-Paper.jpeg" },
   { type: "Notes", title: "Computer Architecture", meta: "Semester 3 • 1.2 MB", category: "Notes", description: "Processor organization and architecture notes." },
   { type: "Notes", title: "Database Systems", meta: "Semester 4 • 860 KB", category: "Notes", description: "SQL, normalization and transaction notes." },
   { type: "Past Paper", title: "Operating Systems", meta: "Spring 2023 • 56 KB", category: "Past Papers", description: "Processes, memory and file system paper." },
@@ -187,7 +188,7 @@ function departmentPage() {
 let activeFilter = "All";
 function resourcePage() {
   const content = shell(`<div class="page-head"><div><div class="eyebrow">Library</div><h1>Notes & Past Papers</h1></div><input class="search" id="resource-search" placeholder="Search resources..." /></div>
-    <div class="filter-bar"><button class="filter-btn ${activeFilter === "All" ? "active" : ""}" data-filter="All">All</button><button class="filter-btn ${activeFilter === "Notes" ? "active" : ""}" data-filter="Notes">Notes</button><button class="filter-btn ${activeFilter === "Past Papers" ? "active" : ""}" data-filter="Past Papers">Past papers</button></div>
+    <div class="filter-bar"><button class="filter-btn ${activeFilter === "All" ? "active" : ""}" data-filter="All">All</button><button class="filter-btn ${activeFilter === "Notes" ? "active" : ""}" data-filter="Notes">Notes</button><button class="filter-btn ${activeFilter === "Past Papers" ? "active" : ""}" data-filter="Past Papers">Past papers</button><button class="filter-btn ${activeFilter === "Pakistan Studies" ? "active" : ""}" data-filter="Pakistan Studies">Pakistan Studies</button></div>
     <div class="resource-grid" id="resource-grid"></div>`);
   renderResources();
   document.querySelectorAll(".filter-btn").forEach(btn => btn.addEventListener("click", () => {
@@ -203,9 +204,9 @@ function renderResources() {
   const grid = document.getElementById("resource-grid");
   if (!grid) return;
   const query = (document.getElementById("resource-search")?.value || "").toLowerCase().trim();
-  const filtered = resources.filter(r => (activeFilter === "All" || r.category === activeFilter) && (r.title.toLowerCase().includes(query) || r.description.toLowerCase().includes(query)));
+  const filtered = resources.filter(r => (activeFilter === "All" || r.category === activeFilter || r.subject === activeFilter) && (r.title.toLowerCase().includes(query) || r.description.toLowerCase().includes(query)));
   grid.innerHTML = filtered.length ? filtered.map(r => `<article class="resource-card">
-    <div class="resource-card-top"><div class="file-icon">${r.type === "Notes" ? "PDF" : "PPR"}</div><span class="tag">${r.category}</span></div>
+    <div class="resource-card-top"><div class="file-icon">${r.type === "Notes" ? "PDF" : "PPR"}</div><span class="tag">${r.subject || r.category}</span></div>
     ${r.preview ? `<img class="resource-preview" src="${r.preview}" alt="${r.title} past paper preview" />` : ""}
     <h3>${r.title}</h3><p>${r.description}</p>
     <div class="card-actions"><span>${r.meta}</span>${r.file ? `<a class="download-btn" href="${r.file}" download="${r.downloadName}" aria-label="Download ${r.title}">↓</a>` : `<span class="download-btn download-unavailable" title="File not uploaded" aria-disabled="true">↓</span>`}</div>
